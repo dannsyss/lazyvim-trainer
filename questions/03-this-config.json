@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "title": "LazyVim Trainer — то, что специфично для этого конфига",
+    "description": "Ваши личные маппинги (запуск C/C++/Python), отладка, тесты, CMake.",
+    "leader": " ",
+    "total": 10
+  },
+  "questions": [
+    {
+      "id": "run-file",
+      "prompt": "Запустить текущий файл (C, C++ или Python)",
+      "keys": "<leader>rr",
+      "aliases": ["<Space>rr", " rr"],
+      "hint": "Ваш личный маппинг. Для Python берёт .venv проекта, для C/C++ — собранный бинарь",
+      "category": "run"
+    },
+    {
+      "id": "build-file",
+      "prompt": "Собрать текущий C/C++ файл через clang",
+      "keys": "<leader>rb",
+      "aliases": ["<Space>rb", " rb"],
+      "hint": "b = build. Для Python выдаст подсказку, что компилировать нечего",
+      "category": "run"
+    },
+    {
+      "id": "cmake-gen",
+      "prompt": "Сгенерировать сборку CMake-проекта",
+      "keys": "<leader>rg",
+      "aliases": ["<Space>rg", " rg"],
+      "hint": "Создаёт build/ и compile_commands.json в корне — после этого clangd видит проект",
+      "category": "cmake"
+    },
+    {
+      "id": "cmake-build",
+      "prompt": "Собрать CMake-проект",
+      "keys": "<leader>rB",
+      "aliases": ["<Space>rB", " rB"],
+      "hint": "Заглавная B — CMake, строчная b — одиночный файл",
+      "category": "cmake"
+    },
+    {
+      "id": "cmake-run",
+      "prompt": "Собрать и запустить CMake-проект",
+      "keys": "<leader>rR",
+      "aliases": ["<Space>rR", " rR"],
+      "hint": "Заглавная R — сборка+запуск через CMake",
+      "category": "cmake"
+    },
+    {
+      "id": "breakpoint",
+      "prompt": "Поставить/снять точку останова",
+      "keys": "<leader>db",
+      "aliases": ["<Space>db", " db"],
+      "hint": "d = debug, b = breakpoint",
+      "category": "debug"
+    },
+    {
+      "id": "debug-continue",
+      "prompt": "Запустить отладку / продолжить до следующей точки останова",
+      "keys": "<leader>dc",
+      "aliases": ["<Space>dc", " dc"],
+      "hint": "c = continue",
+      "category": "debug"
+    },
+    {
+      "id": "debug-step-into",
+      "prompt": "Шаг внутрь функции (step into) при отладке",
+      "keys": "<leader>di",
+      "aliases": ["<Space>di", " di"],
+      "hint": "i = into. Шаг через строку — <leader>dO",
+      "category": "debug"
+    },
+    {
+      "id": "test-nearest",
+      "prompt": "Запустить тест, в котором стоит курсор",
+      "keys": "<leader>tr",
+      "aliases": ["<Space>tr", " tr"],
+      "hint": "t = test, r = run. Работает через neotest + pytest",
+      "category": "test"
+    },
+    {
+      "id": "test-file",
+      "prompt": "Запустить все тесты в текущем файле",
+      "keys": "<leader>tt",
+      "aliases": ["<Space>tt", " tt"],
+      "hint": "tt — файл, tT — все тесты проекта, tl — повторить последний запуск",
+      "category": "test"
+    }
+  ]
+}

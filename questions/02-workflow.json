@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "LazyVim Trainer — окна, навигация, текст",
+    "description": "Сплиты, перемещение, работа с кодом и диагностикой.",
+    "leader": " ",
+    "total": 12
+  },
+  "questions": [
+    {
+      "id": "split-vert",
+      "prompt": "Разделить окно вертикально",
+      "keys": "<C-w>v",
+      "aliases": ["Ctrl+w v", "C-w v"],
+      "hint": "В Neovim по умолчанию, LazyVim не меняет это",
+      "category": "windows"
+    },
+    {
+      "id": "split-horiz",
+      "prompt": "Разделить окно горизонтально",
+      "keys": "<C-w>s",
+      "aliases": ["Ctrl+w s", "C-w s"],
+      "hint": "s = split",
+      "category": "windows"
+    },
+    {
+      "id": "win-nav",
+      "prompt": "Перейти в окно справа",
+      "keys": "<C-w>l",
+      "aliases": ["Ctrl+w l", "C-w l"],
+      "hint": "h/j/k/l по направлениям. LazyVim также даёт <C-h/j/k/l> без префикса",
+      "category": "windows"
+    },
+    {
+      "id": "win-equal",
+      "prompt": "Выровнять размеры всех окон",
+      "keys": "<C-w>=",
+      "aliases": ["Ctrl+w =", "C-w ="],
+      "hint": "= выравнивает поровну",
+      "category": "windows"
+    },
+    {
+      "id": "comment-line",
+      "prompt": "Закомментировать текущую строку",
+      "keys": "gcc",
+      "aliases": ["g c c"],
+      "hint": "В visual-режиме то же делает gc по выделению",
+      "category": "editing"
+    },
+    {
+      "id": "undotree",
+      "prompt": "Открыть дерево undo (история изменений файла)",
+      "keys": "<leader>su",
+      "aliases": ["<Space>su", " su"],
+      "hint": "u = undo. Гораздо удобнее, чем многократный u",
+      "category": "editing"
+    },
+    {
+      "id": "diagnostics",
+      "prompt": "Показать список всех диагностик проекта",
+      "keys": "<leader>sd",
+      "aliases": ["<Space>sd", " sd"],
+      "hint": "d = diagnostics. <leader>sD — только для текущего буфера",
+      "category": "lsp"
+    },
+    {
+      "id": "goto-def",
+      "prompt": "Перейти к определению символа под курсором",
+      "keys": "gd",
+      "aliases": ["g d"],
+      "hint": "Базовый LSP-маппинг LazyVim",
+      "category": "lsp"
+    },
+    {
+      "id": "hover",
+      "prompt": "Показать документацию/тип символа под курсором",
+      "keys": "K",
+      "aliases": ["Shift+k", "shift k"],
+      "hint": "Заглавная K в normal-режиме",
+      "category": "lsp"
+    },
+    {
+      "id": "symbols",
+      "prompt": "Открыть список символов в файле (функции, классы)",
+      "keys": "<leader>cs",
+      "aliases": ["<Space>cs", " cs"],
+      "hint": "s = symbols. Открывается в Trouble — панель справа",
+      "category": "lsp"
+    },
+    {
+      "id": "whichkey",
+      "prompt": "Показать, какие клавиши доступны в текущем контексте",
+      "keys": "<leader>?",
+      "aliases": ["<Space>?", " ?", "<leader>?"],
+      "hint": "Это which-key для текущего буфера. Просто ? покажет все keymaps",
+      "category": "help"
+    },
+    {
+      "id": "save-quit",
+      "prompt": "Сохранить файл и выйти из Neovim",
+      "keys": ":wq",
+      "aliases": [":wq", ":x", "ZZ"],
+      "hint": ":x и ZZ тоже работают — они сохраняют только при изменениях",
+      "category": "basics"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "LazyVim Trainer — базовые клавиши",
+    "description": "Файлы, поиск, буферы, git. Самые частые действия в повседневной работе.",
+    "leader": " ",
+    "total": 12
+  },
+  "questions": [
+    {
+      "id": "ff",
+      "prompt": "Открыть список файлов проекта (от корня)",
+      "keys": "<leader>ff",
+      "aliases": ["<Space>ff", " ff", "space ff"],
+      "hint": "f = find, f = files. Корень проекта определяется по .git",
+      "category": "files"
+    },
+    {
+      "id": "fg",
+      "prompt": "Найти файл среди отслеживаемых git (без мусора вроде node_modules)",
+      "keys": "<leader>fg",
+      "aliases": ["<Space>fg", " fg"],
+      "hint": "То же, что ff, но только git-файлы — быстрее в больших репозиториях",
+      "category": "files"
+    },
+    {
+      "id": "fr",
+      "prompt": "Открыть недавно использованные файлы",
+      "keys": "<leader>fr",
+      "aliases": ["<Space>fr", " fr"],
+      "hint": "r = recent",
+      "category": "files"
+    },
+    {
+      "id": "sg",
+      "prompt": "Искать текст по всему проекту (grep)",
+      "keys": "<leader>sg",
+      "aliases": ["<Space>sg", " sg"],
+      "hint": "s = search, g = grep. Есть ещё <leader>sg — по cwd, <leader>/ — тоже grep",
+      "category": "search"
+    },
+    {
+      "id": "sw",
+      "prompt": "Найти, где используется слово под курсором",
+      "keys": "<leader>sw",
+      "aliases": ["<Space>sw", " sw"],
+      "hint": "w = word. Работает и в visual-режиме по выделению",
+      "category": "search"
+    },
+    {
+      "id": "bd",
+      "prompt": "Закрыть текущий буфер, оставив окно открытым",
+      "keys": "<leader>bd",
+      "aliases": ["<Space>bd", " bd"],
+      "hint": "b = buffer, d = delete. Не путать с :q — он закрывает окно",
+      "category": "buffers"
+    },
+    {
+      "id": "bb",
+      "prompt": "Переключиться на другой открытый буфер",
+      "keys": "<leader>bb",
+      "aliases": ["<Space>bb", " bb", ",", "<leader>,"],
+      "hint": "Также работает <leader>, (запятая) — это тот же список буферов",
+      "category": "buffers"
+    },
+    {
+      "id": "gg",
+      "prompt": "Открыть lazygit для корня репозитория",
+      "keys": "<leader>gg",
+      "aliases": ["<Space>gg", " gg"],
+      "hint": "g = git, g = git. <leader>gG откроет для текущего каталога",
+      "category": "git"
+    },
+    {
+      "id": "gs",
+      "prompt": "Показать статус git (изменённые файлы)",
+      "keys": "<leader>gs",
+      "aliases": ["<Space>gs", " gs"],
+      "hint": "s = status",
+      "category": "git"
+    },
+    {
+      "id": "cf",
+      "prompt": "Отформатировать текущий файл",
+      "keys": "<leader>cf",
+      "aliases": ["<Space>cf", " cf"],
+      "hint": "c = code, f = format. Обычно срабатывает и автоматически при :w",
+      "category": "code"
+    },
+    {
+      "id": "ca",
+      "prompt": "Показать доступные действия LSP (code action) в позиции курсора",
+      "keys": "<leader>ca",
+      "aliases": ["<Space>ca", " ca"],
+      "hint": "a = action. Здесь импорт-фиксы, extract variable и т.п.",
+      "category": "code"
+    },
+    {
+      "id": "cr",
+      "prompt": "Переименовать символ во всём проекте (LSP rename)",
+      "keys": "<leader>cr",
+      "aliases": ["<Space>cr", " cr"],
+      "hint": "r = rename. Не путать с <leader>rr (запуск файла) — это ваш личный маппинг",
+      "category": "code"
+    }
+  ]
+}

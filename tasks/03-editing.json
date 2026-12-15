@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "title": "Редактирование в Neovim",
+    "description": "Задания на сам текст, без git: правки, поиск, замена, многострочные операции."
+  },
+  "tasks": [
+    {
+      "id": "edit-lines",
+      "title": "Дописать строку в файл",
+      "goal": "Откройте poem.txt и добавьте в конец строку «И это последняя строка».\nСохраните файл.",
+      "in_editor": true,
+      "setup": [
+        "printf 'Строка первая\\nСтрока вторая\\n' > poem.txt"
+      ],
+      "check": "grep -qx 'И это последняя строка' poem.txt",
+      "hint": "G — в конец файла, o — новая строка ниже, Esc, :w",
+      "solution": "G → o → «И это последняя строка» → Esc → :w"
+    },
+    {
+      "id": "replace-all",
+      "title": "Заменить слово во всём файле",
+      "goal": "В файле colors.txt замените все «red» на «crimson».\nДолжно остаться ровно 5 вхождений crimson и ни одного red.",
+      "setup": [
+        "printf 'red apple\\nblue sky\\nred car\\nred rose\\nblue sea\\nred sun\\nred moon\\nblue ink\\n' > colors.txt"
+      ],
+      "check": "test $(grep -o 'crimson' colors.txt | wc -l | tr -d ' ') -eq 5 && ! grep -q 'red' colors.txt",
+      "hint": ":%s/red/crimson/g — и Enter. Или <leader>sr (search and replace), или gR в LazyVim-стиле.",
+      "solution": ":%s/red/crimson/g<Enter> → :w"
+    },
+    {
+      "id": "delete-lines",
+      "title": "Удалить строки по шаблону",
+      "goal": "В файле log.txt удалите все строки, начинающиеся с «DEBUG».\nОстальные строки должны сохраниться.",
+      "setup": [
+        "printf 'INFO старт\\nDEBUG детали\\nINFO работа\\nDEBUG ещё детали\\nWARN предупреждение\\nDEBUG конец\\nINFO финиш\\n' > log.txt"
+      ],
+      "check": "! grep -q '^DEBUG' log.txt && test $(wc -l < log.txt | tr -d ' ') -eq 4 && grep -q '^INFO старт' log.txt",
+      "hint": ":g/^DEBUG/d — удалить все подходящие строки одной командой.",
+      "solution": ":g/^DEBUG/d<Enter> → :w"
+    },
+    {
+      "id": "indent-block",
+      "title": "Выровнять блок кода",
+      "goal": "В code.py три функции без отступов. Добавьте им отступ,\nчтобы код стал валидным питоном (проверка: python3 -c 'import ast; ast.parse(...)').\nЛогику не меняйте.",
+      "setup": [
+        "printf 'def a():\\nreturn 1\\n\\ndef b():\\nreturn 2\\n\\ndef c():\\nreturn 3\\n' > code.py"
+      ],
+      "check": "python3 -c \"import ast,sys; ast.parse(open('code.py').read())\" 2>/dev/null",
+      "hint": "В visual-режиме (V) выделите строки и нажмите > — или используйте = для автоформата (gg=G).",
+      "solution": "gg=G (автоотступ всего файла) → :w. Или выделить return-строки и >"
+    },
+    {
+      "id": "search-offset",
+      "title": "Найти и поправить конкретное вхождение",
+      "goal": "В файле users.txt три «admin». Замените на «root» ТОЛЬКО второе вхождение.",
+      "setup": [
+        "printf 'admin:user1\\nadmin:user2\\nadmin:user3\\n' > users.txt"
+      ],
+      "check": "test $(grep -c '^admin' users.txt) -eq 2 && grep -qx 'root:user2' users.txt",
+      "hint": "/admin — ищите. n — следующее. На втором вхождении cw (change word) и введите root.",
+      "solution": "/admin<Enter> → n (второе) → cw → root → Esc → :w"
+    }
+  ]
+}

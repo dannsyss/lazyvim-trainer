@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "Git: коммит и push",
+    "description": "Классический рабочий цикл: изменить → сохранить → закоммитить → запушить."
+  },
+  "tasks": [
+    {
+      "id": "edit-and-commit",
+      "title": "Изменение файла и коммит",
+      "goal": "1. Откройте notes.txt в Neovim\n2. Добавьте строку «Первое изменение»\n3. Сохраните (:w)\n4. Закоммитьте изменение в git",
+      "in_editor": true,
+      "setup": [
+        "printf 'Список заметок\\n' > notes.txt",
+        "git add notes.txt && git commit -q -m 'chore: add notes'",
+        "git push -q origin main"
+      ],
+      "check": "grep -qx 'Первое изменение' notes.txt && git diff --quiet HEAD -- notes.txt && git log --format=%s notes.txt | grep -qviE 'add notes'",
+      "hint": "В Neovim: <leader>gg откроет lazygit. Space на файле → c → сообщение → Esc :wq. Или обычный git add/commit в терминале.",
+      "solution": "В lazygit: Space (staged) → c → ввести сообщение → :wq. Или: git add notes.txt && git commit -m 'add note'"
+    },
+    {
+      "id": "stage-only-one",
+      "title": "Закоммитить только один файл из двух",
+      "goal": "В песочнице два изменённых файла: alpha.txt и beta.txt.\nЗакоммитьте ТОЛЬКО alpha.txt, beta.txt должен остаться незакоммиченным.",
+      "setup": [
+        "printf 'alpha v2\\n' > alpha.txt",
+        "printf 'beta v2\\n' > beta.txt",
+        "git add -A && git commit -q -m 'chore: add alpha and beta'",
+        "printf 'alpha изменён\\n' > alpha.txt",
+        "printf 'beta изменён\\n' > beta.txt"
+      ],
+      "check": "git diff --quiet HEAD -- alpha.txt && ! git diff --quiet HEAD -- beta.txt",
+      "hint": "В lazygit выберите только alpha.txt (Space на нём), потом c. Не используйте «a» (add all) — оно добавит оба.",
+      "solution": "lazygit: Space на alpha.txt → c → сообщение. Или: git add alpha.txt && git commit -m 'update alpha'"
+    },
+    {
+      "id": "push",
+      "title": "Запушить коммит",
+      "goal": "В main есть локальный коммит, которого нет в origin.\nЗапушьте его так, чтобы origin/main совпал с локальным main.",
+      "setup": [
+        "printf 'локальная правка\\n' >> README.md",
+        "git add -A && git commit -q -m 'feat: local change'"
+      ],
+      "check": "git rev-parse main | grep -qx \"$(git -C ../remote.git rev-parse refs/heads/main)\"",
+      "hint": "В lazygit: P (заглавная) — push. Строчная p — pull. Или git push в терминале.",
+      "solution": "lazygit: P. Или: git push origin main"
+    },
+    {
+      "id": "commit-amend",
+      "title": "Дописать правку в последний коммит",
+      "goal": "В последнем коммите забыли строку. Добавьте в README.md строку «Дополнение»\nи включите её в последний коммит, не создавая новый.",
+      "setup": [
+        "printf '# Песочница\\n\\nВерсия 2.\\n' > README.md",
+        "git add README.md && git commit -q -m 'docs: readme'",
+        "git push -q -f origin main"
+      ],
+      "check": "test \"$(git rev-list --count origin/main..HEAD)\" -eq 1 && git show HEAD:README.md | grep -q 'Дополнение' && git log --format=%s -1 | grep -q 'docs: readme'",
+      "hint": "В lazygit на нужном коммите: A (amend) после добавления файла. Проверьте, что новых коммитов не появилось.",
+      "solution": "lazygit: Space на README.md → A (commit --amend). Или: git add README.md && git commit --amend --no-edit"
+    }
+  ]
+}

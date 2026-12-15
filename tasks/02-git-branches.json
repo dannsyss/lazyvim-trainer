@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "title": "Git: ветки и слияние",
+    "description": "Ветки, переключение, merge, разрешение конфликта."
+  },
+  "tasks": [
+    {
+      "id": "create-branch",
+      "title": "Создать ветку и переключиться",
+      "goal": "Создайте ветку feature/hello и переключитесь на неё.\nВ ней закоммитьте новый файл hello.txt.",
+      "setup": [],
+      "check": "git rev-parse --verify feature/hello >/dev/null 2>&1 && test \"$(git rev-parse --abbrev-ref HEAD)\" = 'feature/hello' && git ls-tree -r --name-only feature/hello | grep -qx hello.txt",
+      "hint": "lazygit: n (new branch) в панели Branches. Потом создайте файл и закоммитьте.",
+      "solution": "lazygit: Tab до Branches → n → feature/hello → Enter. Файл hello.txt → Space → c.\nИли: git checkout -b feature/hello && echo hi > hello.txt && git add . && git commit -m 'add hello'"
+    },
+    {
+      "id": "merge-ff",
+      "title": "Слить ветку в main",
+      "goal": "Ветка feature/data содержит один коммит.\nСлейте её в main так, чтобы коммит оказался в истории main.",
+      "setup": [
+        "git branch -q -D feature/data 2>/dev/null || true",
+        "git checkout -q -b feature/data",
+        "printf 'данные\\n' > data.txt",
+        "git add -A && git commit -q -m 'feat: add data'"
+      ],
+      "check": "git rev-parse --verify main >/dev/null 2>&1 && git ls-tree -r --name-only main | grep -qx data.txt",
+      "hint": "lazygit: в Branches выберите feature/data → m (merge into current). Убедитесь, что вы на main!",
+      "solution": "lazygit: Tab → Branches → feature/data → m.\nИли: git checkout main && git merge feature/data"
+    },
+    {
+      "id": "resolve-conflict",
+      "title": "Разрешить конфликт слияния",
+      "goal": "В обеих ветках изменена одна и та же строка config.txt.\nВыполните merge и разрешите конфликт: в файле должна остаться\nстрока «mode = production» (без маркеров <<<< ==== >>>>).",
+      "setup": [
+        "git branch -q -D feature/config 2>/dev/null || true",
+        "printf 'mode = development\\n' > config.txt",
+        "git add -A && git commit -q -m 'config: dev mode'",
+        "git push -q -f origin main",
+        "git checkout -q -b feature/config",
+        "printf 'mode = staging\\n' > config.txt",
+        "git add -A && git commit -q -m 'config: staging mode'",
+        "git checkout -q main",
+        "printf 'mode = production\\n' > config.txt",
+        "git add -A && git commit -q -m 'config: production mode'"
+      ],
+      "check": "test -z \"$(git ls-files -u)\" && git log --oneline -1 | grep -qiE 'merge' && grep -qx 'mode = production' config.txt && ! grep -qE '^(<<<<<<<|=======|>>>>>>>)' config.txt",
+      "hint": "lazygit покажет конфликтующие файлы и предложит их открыть. Правите файл в Neovim, сохраняете, Space — отметить решённым, затем завершить merge.",
+      "solution": "lazygit: m на feature/config → откроются конфликты → правка → Space (mark resolved) → commit.\nИли: git merge feature/config; правка config.txt; git add config.txt; git commit"
+    },
+    {
+      "id": "delete-branch",
+      "title": "Удалить слитую ветку",
+      "goal": "Ветка feature/old уже слита в main.\nУдалите её локально.",
+      "setup": [
+        "git branch -q -D feature/old 2>/dev/null || true",
+        "git checkout -q -b feature/old",
+        "printf 'old\\n' > old.txt",
+        "git add -A && git commit -q -m 'feat: old stuff'",
+        "git merge -q feature/old"
+      ],
+      "check": "! git rev-parse --verify feature/old >/dev/null 2>&1",
+      "hint": "lazygit: в Branches наведите на feature/old и нажмите d.",
+      "solution": "lazygit: Tab → Branches → feature/old → d.\nИли: git branch -d feature/old"
+    }
+  ]
+}
